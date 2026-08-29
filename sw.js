@@ -1,11 +1,15 @@
 /* Service worker minimal : l'appli fonctionne hors-ligne une fois visitée. */
-var CACHE = 'moins-v1';
+var CACHE = 'moins-v2';
 var ASSETS = [
   './',
   './index.html',
   './assets/styles.css',
   './assets/app.js',
   './assets/icon.svg',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/icon-maskable-512.png',
+  './assets/icon-180.png',
   './manifest.webmanifest'
 ];
 

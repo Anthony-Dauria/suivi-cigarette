@@ -35,12 +35,38 @@ Ouvrir `index.html` directement fonctionne aussi, sauf le mode hors-ligne
 
 ## L'installer sur le téléphone
 
-C'est une PWA : ouvre l'URL dans le navigateur du téléphone, puis
-« Ajouter à l'écran d'accueil ». Elle s'ouvre alors en plein écran comme une
-appli normale et fonctionne sans connexion.
+C'est une PWA : une fois installée, elle a son icône sur l'écran d'accueil,
+s'ouvre en plein écran sans barre d'adresse et fonctionne sans connexion.
 
-Pour l'héberger gratuitement : n'importe quel hébergement statique
-(GitHub Pages, Netlify, Cloudflare Pages…) — il n'y a que des fichiers statiques.
+**Il faut d'abord une URL en HTTPS** — les navigateurs refusent d'installer une
+page servie autrement (seul `localhost` fait exception).
+
+### 1. Publier avec GitHub Pages (gratuit)
+
+Dans le dépôt : **Settings → Pages → Source : GitHub Actions**. Le workflow
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) publie alors l'appli
+à chaque push, sur :
+
+```
+https://anthony-dauria.github.io/suivi-cigarette/
+```
+
+Variante sans workflow : **Source : Deploy from a branch**, branche par défaut,
+dossier `/ (root)` — l'appli est à la racine, ça marche tel quel.
+
+### 2. Installer depuis le téléphone
+
+- **Android / Chrome** : ouvrir l'URL → menu ⋮ → *Installer l'application*
+  (ou la bannière « Ajouter à l'écran d'accueil »).
+- **iPhone / Safari** : ouvrir l'URL **dans Safari** (Chrome iOS ne sait pas le
+  faire) → bouton Partager → *Sur l'écran d'accueil*.
+
+Les données étant stockées dans le navigateur, l'historique saisi avant
+l'installation n'est pas repris automatiquement dans l'appli installée sur
+iPhone : passe par **Exporter** puis **Importer** si besoin.
+
+Tout autre hébergement statique convient aussi (Netlify, Cloudflare Pages,
+Vercel…) : il n'y a que des fichiers statiques.
 
 ## Réglages
 
@@ -57,12 +83,14 @@ semaine, 14 la deuxième… et zéro au bout de 15 semaines.
 ## Structure
 
 ```
-index.html              écrans (Aujourd'hui / Historique / Réglages)
-assets/styles.css       thème sombre, mobile-first
-assets/app.js           données, calcul du plan, rendu, graphique SVG
-assets/icon.svg         icône de l'appli
-manifest.webmanifest    métadonnées PWA
-sw.js                   cache hors-ligne
+index.html                    écrans (Aujourd'hui / Historique / Réglages)
+assets/styles.css             thème sombre, mobile-first
+assets/app.js                 données, calcul du plan, rendu, graphique SVG
+assets/icon.svg               icône source
+assets/icon-*.png             icônes d'installation (192, 512, maskable, 180 iOS)
+manifest.webmanifest          métadonnées PWA
+sw.js                         cache hors-ligne
+.github/workflows/pages.yml   publication sur GitHub Pages
 ```
 
 ## Note
