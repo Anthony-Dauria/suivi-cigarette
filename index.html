@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Moins — suivi de cigarettes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1 class="brand">Moins</h1>
+  <div class="streak" id="streak" title="Jours consécutifs dans l'objectif">
+    <span class="streak-flame">🔥</span><span id="streak-value">0</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ AUJOURD'HUI ============ -->
+  <section class="page is-active" id="page-today">
+
+    <div class="card hero">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-value" id="ring-value" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-count" id="today-count">0</div>
+          <div class="ring-goal">sur <span id="today-goal">–</span> max</div>
+        </div>
+      </div>
+
+      <p class="coach" id="coach">Bonne journée pour en fumer une de moins.</p>
+
+      <div class="cigs" id="cigs" aria-live="polite"></div>
+
+      <button class="btn-smoke" id="btn-smoke">
+        <span class="btn-smoke-plus">+1</span>
+        <span class="btn-smoke-label">j'ai fumé</span>
+      </button>
+
+      <div class="hero-actions">
+        <button class="btn-ghost" id="btn-undo" disabled>↩︎ Annuler la dernière</button>
+      </div>
+
+      <div class="since">
+        <span class="since-label">Dernière cigarette</span>
+        <strong class="since-value" id="since-value">—</strong>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value" id="stat-saved">0 €</div>
+        <div class="stat-label">économisés</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-avoided">0</div>
+        <div class="stat-label">non fumées</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value" id="stat-avg">0</div>
+        <div class="stat-label">moy. 7 jours</div>
+      </div>
+    </div>
+
+    <div class="card setup-hint" id="setup-hint" hidden>
+      <strong>Première fois ici ?</strong>
+      <p>Indique combien tu fumes d'habitude par jour et à quelle vitesse tu veux descendre. L'appli calcule ton objectif quotidien tout seul.</p>
+      <button class="btn-ghost" data-goto="settings">Régler ça maintenant</button>
+    </div>
+  </section>
+
+  <!-- ============ HISTORIQUE ============ -->
+  <section class="page" id="page-history">
+    <div class="card">
+      <h2 class="card-title">14 derniers jours</h2>
+      <div class="chart-wrap">
+        <svg id="chart" viewBox="0 0 340 160" preserveAspectRatio="none" role="img"
+             aria-label="Graphique des cigarettes fumées par jour"></svg>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><i class="dot dot-ok"></i> dans l'objectif</span>
+        <span class="legend-item"><i class="dot dot-over"></i> au-dessus</span>
+        <span class="legend-item"><i class="dash"></i> objectif du jour</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Depuis le début</h2>
+      <div class="totals" id="totals"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Trophées</h2>
+      <div class="badges" id="badges"></div>
+    </div>
+  </section>
+
+  <!-- ============ RÉGLAGES ============ -->
+  <section class="page" id="page-settings">
+    <div class="card">
+      <h2 class="card-title">Mon plan</h2>
+
+      <label class="field">
+        <span class="field-label">Ma consommation de départ (cig./jour)</span>
+        <input type="number" id="set-baseline" min="1" max="80" step="1" inputmode="numeric">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Réduction par semaine (cig./jour)</span>
+        <input type="number" id="set-reduction" min="0" max="20" step="0.5" inputmode="decimal">
+        <span class="field-help" id="plan-preview"></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Début du plan</span>
+        <input type="date" id="set-start">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Mon paquet</h2>
+      <label class="field">
+        <span class="field-label">Prix du paquet (€)</span>
+        <input type="number" id="set-price" min="0" max="100" step="0.1" inputmode="decimal">
+      </label>
+      <label class="field">
+        <span class="field-label">Cigarettes par paquet</span>
+        <input type="number" id="set-percpack" min="1" max="50" step="1" inputmode="numeric">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Mes données</h2>
+      <p class="muted">Tout est stocké sur cet appareil uniquement. Rien n'est envoyé sur internet.</p>
+      <div class="row-actions">
+        <button class="btn-ghost" id="btn-export">Exporter</button>
+        <button class="btn-ghost" id="btn-import">Importer</button>
+        <button class="btn-ghost danger" id="btn-reset">Tout effacer</button>
+      </div>
+      <input type="file" id="file-import" accept="application/json" hidden>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar">
+  <button class="tab is-active" data-page="today"><span>🚬</span>Aujourd'hui</button>
+  <button class="tab" data-page="history"><span>📈</span>Historique</button>
+  <button class="tab" data-page="settings"><span>⚙️</span>Réglages</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

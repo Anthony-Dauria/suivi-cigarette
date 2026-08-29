@@ -1,0 +1,20 @@
+{
+  "name": "Moins — suivi de cigarettes",
+  "short_name": "Moins",
+  "description": "Compteur quotidien de cigarettes avec objectif dégressif, pour réduire jusqu'à l'arrêt.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
